@@ -12,7 +12,7 @@ const TABLE = 'resources';
 const BUCKET = 'files';
 const ROUTE = '/api/resources';
 const AUTH_ROUTE = '/api/auth'
-const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 25 * 1024 * 1024 } });
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 45 * 1024 * 1024 } });
 const app = express();
 const PORT = process.env.PORT || 3000;
 
