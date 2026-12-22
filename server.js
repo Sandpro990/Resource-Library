@@ -17,6 +17,9 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.set('trust proxy', 1);
+app.get("/", (req, res) => {
+  res.send("Resourcery API is running.");
+});
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const PUBLISHABLE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY;
