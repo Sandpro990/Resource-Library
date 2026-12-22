@@ -70,9 +70,11 @@ app.get(`${ROUTE}/:id/download`, async (req, res) => {
 
   if (error || !row?.file_path) return res.status(404).json({ error: 'File not found' });
 
-  const { data, error: signError } = await supabase.storage
-    .from(BUCKET)
-    .createSignedUrl(row.file_path, 60, { download: row.file_name || true });
+    const options = req.query.preview ? undefined : { download: row.file_name || true };
+
+    const { data, error: signError } = await supabase.storage
+      .from(BUCKET)
+      .createSignedUrl(row.file_path, 60, options);
 
   if (signError) return res.status(404).json({ error: 'File not found' });
 
